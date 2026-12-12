@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display None vs Visibility Hidden</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      border: 2px dashed #999;
+      margin-bottom: 28px;
+      background-color: #f9f9f9;
+    }
+
+    .seat {
+      width: 110px;
+      padding: 20px 10px;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+      border-radius: 8px;
+    }
+
+    .seat-a { background-color: #2563eb; }
+    .seat-b { background-color: #ea580c; }
+    .seat-c { background-color: #16a34a; }
+
+    /* Middle seat is removed completely, so Seat C slides left */
+    .removed {
+      display: none;
+    }
+
+    /* Middle seat turns invisible, so its empty space stays reserved */
+    .invisible {
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>1. Normal Row (All 3 seats visible)</h2>
+  <div class="row">
+    <div class="seat seat-a">Seat A</div>
+    <div class="seat seat-b">Seat B</div>
+    <div class="seat seat-c">Seat C</div>
+  </div>
+
+  <h2>2. Seat B has <code>display: none</code></h2>
+  <p>Seat B leaves the room and its chair is folded away, so Seat C slides right next to Seat A.</p>
+  <div class="row">
+    <div class="seat seat-a">Seat A</div>
+    <div class="seat seat-b removed">Seat B</div>
+    <div class="seat seat-c">Seat C</div>
+  </div>
+
+  <h2>3. Seat B has <code>visibility: hidden</code></h2>
+  <p>Seat B wears an invisibility cloak, so the empty gap in the middle stays saved.</p>
+  <div class="row">
+    <div class="seat seat-a">Seat A</div>
+    <div class="seat seat-b invisible">Seat B</div>
+    <div class="seat seat-c">Seat C</div>
+  </div>
+
+</body>
+</html>
